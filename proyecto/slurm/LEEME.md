@@ -156,7 +156,10 @@ recalcula, así que nunca se mezclan bloques de versiones distintas.
 - Cobrado a `desi` (usuario, `iris`): 6.3 de 1000 horas-nodo antes de estos envíos.
 - Dos envíos se cancelaron antes de terminar: 62107796 (~30 min, para pasar a catálogos anidados) y 62109695
   (~15 min, para compartir el catálogo madre entre configuraciones y repartir el trabajo con locks).
-- Costo real: (se completa al terminar)
+- Costo real: el job 62110874 (3 nodos en `preempt`) terminó las 7 configuraciones el 28 de noviembre a las 3:00,
+  con ~12.9 h de reloj por nodo y 38.6 horas-nodo de cómputo de bloques, sin errores ni bloques descartados.
+  Lo cobrado a `desi` (usuario) pasó de 6.3 a 30.3 horas-nodo: ~24 por los tres envíos, contra ~39 que habría
+  costado en `regular`. Los datos ocupan 2.2 GB.
 
 ## Qué no cubre
 
