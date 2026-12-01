@@ -91,11 +91,11 @@ def espectro():
     cosmo.compute()
 
     bg = cosmo.get_background()
-    lna, i = np.unique(-np.log1p(bg['z']), return_index=True)
-    lnH = CubicSpline(lna, np.log(bg['H [1/Mpc]'][i]))
-    Om = CubicSpline(lna, ((bg['(.)rho_cdm'] + bg['(.)rho_b'])/bg['(.)rho_crit'])[i])
-    D_class = CubicSpline(lna, bg['gr.fac. D'][i])
-    f_class = CubicSpline(lna, bg['gr.fac. f'][i])
+    lna = -np.log1p(bg['z'])                   # ln a: CLASS da z decreciente, así que ln a es creciente
+    lnH = CubicSpline(lna, np.log(bg['H [1/Mpc]']))
+    Om = CubicSpline(lna, (bg['(.)rho_cdm'] + bg['(.)rho_b'])/bg['(.)rho_crit'])
+    D_class = CubicSpline(lna, bg['gr.fac. D'])
+    f_class = CubicSpline(lna, bg['gr.fac. f'])
     dlnH = lnH.derivative()
 
     def g(z, g0):
