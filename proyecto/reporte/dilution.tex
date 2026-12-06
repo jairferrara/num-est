@@ -77,7 +77,7 @@
 
 % <<< BEGIN metadatos
 
-\title{Covarianza de los estimadores de la función de correlación en un modelo de dilución de materia oscura}
+\title{Impacto de la dilución de materia oscura en la covarianza de los estimadores de la función de correlación}
 \author{Jair Ferrara Andrade}
 % \date{Diciembre 2026}   % opcional
 
@@ -92,7 +92,7 @@
     \maketitle
 
     \begin{abstract}
-        Se presenta un estudio de la covarianza de cuatro estimadores de la función de correlación de dos puntos, $\xi(r)$, en un modelo de dilución de materia oscura: Peebles--Hauser, Davis--Peebles, Hamilton y Landy--Szalay. En este modelo, una fuente en la ecuación de continuidad diluye las perturbaciones de materia sin modificar la expansión $\LCDM$ del fondo, de modo que, a orden lineal, el espectro de potencias solo cambia de amplitud: $P_{\rm dil} = 0.80\,P_{\LCDM}$ en $z = 0.5$. Para medir la covarianza se generan $5\times10^4$ realizaciones de campos gaussianos por modelo en una caja periódica de $1\,h^{-3}\,\mathrm{Gpc}^3$, muestreadas con $\bar n = 5\times10^{-5}\,h^{3}\,\mathrm{Mpc}^{-3}$, y en cada una se miden los cuatro estimadores. Los promedios reproducen el $\xi(r)$ teórico, incluido el pico BAO, salvo un sesgo que aparece por usar el mismo catálogo aleatorio en todas las realizaciones. La varianza con dilución resulta ser entre $0.953$ y $0.971$ veces la de $\LCDM$, según el estimador y el tamaño del catálogo aleatorio, muy lejos del $0.64$ que se esperaría si solo hubiera varianza cósmica, porque con esta densidad de puntos domina el ruido de Poisson. Aunque la señal cambia en un 20\%, la covarianza casi no distingue entre los dos modelos. Por último, como en la caja no hay bordes, Landy--Szalay y Hamilton resultan ser los estimadores con mayor varianza, y los cocientes entre estimadores siguen una estimación de Poisson sencilla.
+        Con base en un estudio agnóstico de los modelos de dilución de materia oscura, se considera un modelo de juguete que diluye las perturbaciones de materia sin modificar la expansión $\LCDM$ del fondo de modo queden al descubierto los efectos de esta sobre la covarianza. A través de está idea se resuelve la ecuación de crecimiento lineal con dilución para encontrar la modificación al espectro de potencial y así usar este para obtener los campos de sobredensidades y luego la función de correlación de dos puntos. Se estudian los 4 estimadores conocidos y se analiza su covarianza para ver si es posible distinguir entre el modelo de dilución y $\LCDM$. Se encuentra que la covarianza no distingue entre los dos modelos y que la varianza con dilución resulta estar entre $0.953$ y $0.971$ veces la de $\LCDM$, muy lejos del $0.64$ que se esperaría si solo hubiera varianza cósmica.
     \end{abstract}
 
     \unamindice
@@ -103,13 +103,13 @@
 
         \subsection{Antecedentes}
 
-            Este trabajo parte de una tensión sobre las mediciones de oscilaciones acústicas de bariones (BAO) de DESI DR2, que prefieren una densidad de materia $\Omega_m$ menor que la que se infiere del fondo cósmico de microondas (CMB) \cite{desi_dr2, planck2018}. En el plano $\Omega_m$--$hr_d$, la diferencia va de $2.0$ a $3.7\sigma$, dependiendo del conjunto de datos del CMB que se use \cite{camphuis}. Esto no es evidencia de que exista un intercambio de energía y momento en el sector oscuro, pero  abre la pregunta de si parte de lo que se le atribuye a la energía oscura podría venir, en realidad, de un intercambio con la materia \cite{chen_loeb, aviles_ferrara}.
+            Este trabajo parte de una tensión sobre las mediciones de oscilaciones acústicas de bariones (BAO) de DESI DR2, que prefieren una densidad de materia $\Omega_m$ menor que la que se infiere del fondo cósmico de microondas (CMB) \cite{desi_dr2, planck2018}. En el plano $\Omega_m$--$hr_d$, la diferencia va de $2.0$ a $3.7\sigma$, dependiendo del conjunto de datos del CMB que se use \cite{camphuis}. Esto no es evidencia de que exista un intercambio de energía y momento en el sector oscuro, pero abre la pregunta de si parte de lo que se le atribuye a la energía oscura podría venir, en realidad, de un intercambio con la materia \cite{chen_loeb, aviles_ferrara}.
 
-            El punto de partida es el modelo de dilución de materia oscura de \cite{aviles_ferrara}, y la pregunta es estadística: la covarianza de los estimadores, que fija las barras de error, suele calcularse una sola vez para una cosmología fiducial, aunque depende de la cosmología \cite{steele_smith}. Si cambia poco con la dilución, una covarianza de $\LCDM$ bastaría para poner a prueba el modelo. En esta sección se resume la parte del modelo a usar aquí, es decir, el orden lineal en espacio real hasta llegar al espectro de potencias $P_{\rm dil}(k)$. Las Secciones~\ref{sec:metodologia} y \ref{sec:resultados} corresponden al trabajo desarrollado en este proyecto.
+            El punto de partida es el modelo de dilución de materia oscura de Avilés y Ferrara \cite{aviles_ferrara}, y la pregunta es estadística: la covarianza de los estimadores, que fija las barras de error, suele calcularse una sola vez para una cosmología fiducial, aunque depende de la cosmología \cite{steele_smith}. Si cambia poco con la dilución, una covarianza de $\LCDM$ bastaría para poner a prueba el modelo. En esta sección se resumen la parte del modelo que se usa aquí, es decir, el orden lineal en espacio real hasta llegar al espectro de potencias $P_{\rm dil}(k)$, y la estadística necesaria para medir $\xi(r)$ y su covarianza. Las Secciones~\ref{sec:metodologia} y \ref{sec:resultados} corresponden al trabajo desarrollado en este proyecto.
 
         \subsection{Modelo de dilución}
 
-            Si la materia oscura puede intercambiar energía y momento con otra componente, entonces su ecuación de continuidad ya no está igualada a cero, sino a una fuente $S(\vb{x},t)$. El promedio espacial de esta fuente, $\bar S(t) = \expval{S}_{\vb{x}}$, es la que siente el fondo:
+            Si la materia oscura puede intercambiar energía y momento con otra componente, entonces su ecuación de continuidad ya no está igualada a cero, sino a una fuente $S(\vb{x},t)$. El promedio espacial de esta fuente, $\bar S(t) = \expval{S}_{\vb{x}}$, es lo que siente el fondo:
 
             \begin{equation}\label{eq:continuidad}
                 \dot\rho + 3H\rho + \frac{1}{a}\nabla\cdot(\rho\,\vb{v}) = S, \qquad
@@ -129,13 +129,13 @@
                 \nabla^2\Phi = \frac{3}{2}\,\Omega_m H^2 a^2\,\delta.
             \end{equation}
 
-            Todo depende entonces de cómo se escoja la fuente. Si $S = \Gamma\rho$, con $\Gamma$ una tasa de interacción como en los modelos de energía oscura interactuante, entonces $\bar S = \Gamma\bar\rho$ y el lado derecho de la ecuación \eqref{eq:contraste} se anula, entonces la fuente cambia el fondo, pero el contraste evoluciona igual que siempre. En cambio, si $S = -gH\bar\rho\,\delta$ con $\bar S = 0$, el lado derecho es $-gH\delta$, entonces el fondo sigue siendo $\LCDM$ y lo que se diluye son las perturbaciones, con una tasa $gH$. Una forma de verlo es pensar en una sobredensidad. Con la primera fuente, la región densa y su entorno pierden materia en la misma proporción y el contraste no cambia; con la segunda, la región densa pierde materia mientras que el fondo no, así que la sobredensidad se aplana.
+            Todo depende entonces de cómo se escoja la fuente. Si $S = \Gamma\rho$, con $\Gamma$ una tasa de interacción como en los modelos de energía oscura interactuante, entonces $\bar S = \Gamma\bar\rho$ y el lado derecho de la ecuación \eqref{eq:contraste} se anula, así que la fuente cambia el fondo, pero el contraste evoluciona igual que siempre. En cambio, si $S = -gH\bar\rho\,\delta$ con $\bar S = 0$, el lado derecho es $-gH\delta$, así que el fondo sigue siendo $\LCDM$ y lo que se diluye son las perturbaciones, con una tasa $gH$. Una forma de verlo es pensar en una sobredensidad. Con la primera fuente, la región densa y su entorno pierden materia en la misma proporción y el contraste no cambia; con la segunda, la región densa pierde materia mientras que el fondo no, así que la sobredensidad se aplana.
 
             El modelo de dilución usa la segunda opción. Como $g(t)$ es uniforme en el espacio, no introduce ninguna escala nueva, y tampoco se supone ningún mecanismo microscópico particular para la componente que recibe la materia. En la formulación lagrangiana, esto se traduce en que la masa que transporta cada elemento de fluido deja de conservarse, pero aquí solo hace falta el resultado a orden lineal.
 
         \subsection{\texorpdfstring{\emph{Toy model}}{Toy model}}
 
-            Para la tasa de dilución se usa un \emph{toy model} de elegido exclusivamente para observar la acción de la dilución:
+            Para la tasa de dilución se usa un \emph{toy model} elegido exclusivamente para observar la acción de la dilución:
 
             \begin{equation}\label{eq:toy}
                 g(z) = \frac{g_0}{2}\qty[1 - \tanh\qty(\frac{z - z_t}{\Delta z})],
@@ -184,7 +184,7 @@
                 \hat\xi_{\rm LS} = \frac{\DD - 2\DR + \RR}{\RR},
             \end{equation}
 
-            propuestos por Peebles y Hauser, Davis y Peebles, Hamilton y Landy y Szalay, respectivamente. La diferencia entre ellos está en cómo usan el catálogo aleatorio: Landy--Szalay y Hamilton corrigen a primer orden los efectos de borde, por eso suelen ser los de mejor desempeño en catálogos con bordes.
+            propuestos por Peebles y Hauser, Davis y Peebles, Hamilton, y Landy y Szalay, respectivamente. La diferencia entre ellos está en cómo usan el catálogo aleatorio: Landy--Szalay y Hamilton corrigen a primer orden los efectos de borde y por eso suelen ser los de mejor desempeño en catálogos con bordes.
             
             El valor esperado de todos los estimadores es la función de correlación lineal,
 
@@ -234,7 +234,7 @@
     \section{Metodología}\label{sec:metodologia}
     %=====================================================================%
 
-        Se ha escrito un código en \emph{Python} utilizando CLASS para poder resolver la ecuación de crecimiento con dilución y obtener el espectro de potencias lineal de $\Lambda$CDM. El flujo de trabajo se puede leer a grandes rasgos en la Figura~\ref{fig:flujo}, mientras que los parámetros usados se resumen en la Tabla~\ref{tab:parametros}.
+        Se escribió un código en \emph{Python} que, con ayuda de CLASS, obtiene el fondo y el espectro de potencias lineal de $\LCDM$, resuelve la ecuación de crecimiento con dilución y, a partir de ahí, genera los catálogos y mide los estimadores. El flujo de trabajo se puede leer a grandes rasgos en la Figura~\ref{fig:flujo}, mientras que los parámetros usados se resumen en la Tabla~\ref{tab:parametros}.
 
         \begin{figure}[H]
             \centering
@@ -255,9 +255,9 @@
                 \node[ext] (class) at (4.5,-2.6) {CLASS};
 
                 \node[fn, below=2pt of toy]   {g, dg};
-                \node[fn, below=2pt of ode] (fode) {crecimiento};
-                \node[fn, below=2pt of field, align=center] {campo\_gaussiano\\puntos};
-                \node[fn, below=2pt of est, align=center]   {pares\\EST};
+                \node[fn, below=2pt of ode] (fode) {growth};
+                \node[fn, below=2pt of field, align=center] {fields\\points};
+                \node[fn, below=2pt of est, align=center]   {pairs\\EST};
                 \node[fn, below=2pt of cov]   {np.cov};
 
                 \draw[arr] (toy) -- (ode);
@@ -268,7 +268,7 @@
                 \draw[arr] (class.north west) -- node[left, font=\small] {$H(z)$, $\Omega_m(z)$} (fode.south);
                 \draw[arr] (class.north east) -- node[right, font=\small] {$P_L(k)$} (pdil.south);
                 \draw[arr] (est.north) to[out=135, in=45, looseness=1.1]
-                    node[above, font=\small] {$N$ realizaciones: \texttt{realizacion(s, g0)}} (field.north);
+                    node[above, font=\small] {$N$ realizaciones: \texttt{model\_run(SEED, g0)}} (field.north);
             \end{tikzpicture}}
             \caption{Flujo del código. Cada caja es un paso y debajo de ella está la función que lo implementa. CLASS entra solo al principio, con el fondo y el espectro lineal; el ciclo entre el campo y los estimadores se repite para cada semilla $s$ y cada $g_0$.}
             \label{fig:flujo}
@@ -294,9 +294,9 @@
             \end{tabular}
         \end{table}
 
-        \subsection{Toy model, crecimiento y espectro lineal}
+        \subsection{\texorpdfstring{\emph{Toy model}, crecimiento y espectro lineal}{Toy model, crecimiento y espectro lineal}}
 
-            Esta primera parte del código lo que hace es declarar todas las funciones y variables necesarias. A \texttt{CLASS} se le alimenta con una cosmología fiducial para obtener la cosmología de fondo y el espectro de potencias lineal para poder utilizar \texttt{solve\_ivp} y resolver la ecuación de crecimiento mediante un método de Runge-Kutta 4(5) evaluado tanto en $g_0 = 0$ como en $G_0 = 0.2$ para los dos distintos modelo, $\Lambda$CDM y dilución. Con esto a la mano, ya se puede calcular fácilmente el nuevo espectro de potencias, el cual es el corazón de todo lo que sigue a partir de ahora.
+            Esta primera parte del código declara las funciones y variables necesarias. CLASS se alimenta con una cosmología fiducial para obtener el fondo y el espectro de potencias lineal, y con ellos se resuelve la ecuación de crecimiento con \texttt{solve\_ivp}, mediante un método de Runge--Kutta 4(5), para $g_0 = 0$ y $g_0 = 0.2$, es decir, para $\LCDM$ y para el modelo con dilución. Con esto a la mano ya se puede calcular el nuevo espectro de potencias, que es el corazón de todo lo que sigue.
 
         \subsection{Campos gaussianos y catálogos}
 
@@ -328,13 +328,13 @@
 
         \subsection{Conteo de pares y estimadores}
 
-            Contar pares es, por mucho, la parte más cara del cálculo. Para hacerlo de forma eficiente se usa \texttt{scipy.spatial.cKDTree}, que organiza los puntos en un árbol y permite contar vecinos sin comparar todos los pares entre sí; la opción \texttt{boxsize=L} se encarga de las condiciones periódicas. El método \texttt{count\_neighbors} devuelve el número acumulado de pares hasta cada borde, así que los conteos por \emph{bin} salen de restar bordes consecutivos. Los \emph{bins} van de $20$ a $150\,\hMpc$ con $\Delta r = 5\,\hMpc$, un rango escogido para que incluya el pico BAO en ${\sim}105\,\hMpc$. Con $\DD$, $\DR$ y $\RR$ se evalúan los cuatro estimadores de la ecuación \eqref{eq:estimadores}.
+            Contar pares es, por mucho, la parte más cara del cálculo. Para hacerlo de forma eficiente se usa \texttt{scipy.spatial.KDTree}, que organiza los puntos en un árbol y permite contar vecinos sin comparar todos los pares entre sí; la opción \texttt{boxsize=L} se encarga de las condiciones periódicas. El método \texttt{count\_neighbors} devuelve el número acumulado de pares hasta cada borde, así que los conteos por \emph{bin} salen de restar bordes consecutivos. Los \emph{bins} van de $20$ a $150\,\hMpc$ con $\Delta r = 5\,\hMpc$, un rango escogido para que incluya el pico BAO en ${\sim}105\,\hMpc$. Con $\DD$, $\DR$ y $\RR$ se evalúan los cuatro estimadores de la ecuación \eqref{eq:estimadores}.
 
             Para comparar, el $\xi(r)$ teórico se calcula con la ecuación \eqref{eq:xi_teo} mediante la regla del trapecio. Se le agrega un factor $e^{-k^2}$, con $k$ en $h\,\mathrm{Mpc}^{-1}$, que solo sirve para que la integral converja y no cambia el resultado para $r \geq 20\,\hMpc$.
 
         \subsection{Estructura del código}
 
-            El código está pensado como una cadena de funciones, una por cada paso del flujo de la Figura~\ref{fig:flujo}, siguiendo la idea de que cada una consume lo que produce la anterior. La primera, \texttt{crecimiento(g0)}, integra la ecuación \eqref{eq:crecimiento_lna} con ayuda de \texttt{g} y \texttt{dg}, el \emph{toy model} y su derivada, y devuelve $D_+(z)$. Con el espectro ya construido, \texttt{campo\_gaussiano(Pk, rng)} genera $\delta$ en la malla y \texttt{puntos(delta, rng)} aplica la transformación lognormal y el muestreo de Poisson para devolver el catálogo. Después, \texttt{pares(A)} cuenta los pares dentro de un mismo catálogo, $\DD$ o $\RR$, y \texttt{pares(A, B)} los pares entre dos catálogos, $\DR$, ya normalizados; el diccionario \texttt{EST} contiene los cuatro estimadores. Todo esto se une en \texttt{realizacion(s, g0)}, que, dada una semilla y un modelo, devuelve $\hat\xi$ para cada estimador y cada $\alpha$. Por último, \texttt{xi\_teo(Pk)} evalúa la ecuación \eqref{eq:xi_teo} para comparar.
+            El código está pensado como una cadena de funciones, una por cada paso del flujo de la Figura~\ref{fig:flujo}, siguiendo la idea de que cada una consume lo que produce la anterior. La primera, \texttt{growth(g0)}, integra la ecuación \eqref{eq:crecimiento_lna} con ayuda de \texttt{g} y \texttt{dg}, el \emph{toy model} y su derivada, y devuelve $D_+(z)$. Con el espectro ya construido, \texttt{fields(Pk, rng)} genera $\delta$ en la malla y \texttt{points(delta, rng)} aplica la transformación lognormal y el muestreo de Poisson para devolver el catálogo. Después, \texttt{pairs(A, B)} cuenta los pares entre dos catálogos, ya normalizados: $\DD$ o $\RR$ si se le pasa el mismo catálogo dos veces y $\DR$ si son distintos; el diccionario \texttt{EST} contiene los cuatro estimadores. Todo esto se une en \texttt{model\_run(SEED, g0)}, que, dada una semilla y un modelo, devuelve $\hat\xi$ para cada estimador y cada $\alpha$. Por último, \texttt{xi\_teo(r, Pk)} evalúa la ecuación \eqref{eq:xi_teo} para comparar.
 
             Con esta estructura, cambiar un paso no obliga a tocar los demás. Los resultados se guardan en archivos \texttt{.npz}, con una matriz de $N \times 26$ por cada combinación de modelo, estimador y $\alpha$, y todo lo demás se calcula después a partir de esos archivos, sin repetir las realizaciones: \texttt{covarianza.ipynb} produce las figuras y los números de la Sección~\ref{sec:resultados}.
 
@@ -342,11 +342,11 @@
     \section{Resultados}\label{sec:resultados}
     %=====================================================================%
 
-        En los resultados hay, básicamente, tres cosas a las que se les ha prestado atención: si los estimadores reproducen el $\xi(r)$ teórico, cómo se comparan sus covarianzas entre sí y cómo cambia la covarianza con la dilución. Todos los resultados de esta sección corresponden a la corrida con $N = 5\times10^4$ realizaciones por modelo, y la Tabla~\ref{tab:resultados} resume las cantidades principales.
+        En los resultados hay, básicamente, tres cosas a las que se les ha prestado atención: si los estimadores reproducen el $\xi(r)$ teórico, cómo cambia la covarianza con la dilución y cómo se comparan las covarianzas de los estimadores entre sí. Todos los resultados de esta sección corresponden a la corrida con $N = 5\times10^4$ realizaciones por modelo, y la Tabla~\ref{tab:resultados} resume las cantidades principales.
 
         \subsection{Promedio de los estimadores}
 
-            Lo primero es comprobar que los estimadores miden lo que deben. Una sola realización es muy ruidosa y el pico BAO casi no se distingue (Figura~\ref{fig:semilla}), por eso hacen falta muchas. Al promediar sobre todas, Davis--Peebles sigue al $\xi(r)$ teórico, incluido el pico BAO, y con dilución la amplitud baja sin que cambie la forma, como indica la ecuación \eqref{eq:xi_dil} (Figura~\ref{fig:xi_promedio}).
+            Lo primero es comprobar que los estimadores miden lo que deben. Una sola realización es muy ruidosa y el pico BAO casi no se distingue (Figura~\ref{fig:semilla}); por eso hacen falta muchas. Al promediar sobre todas, Davis--Peebles sigue al $\xi(r)$ teórico, incluido el pico BAO, y con dilución la amplitud baja sin que cambie la forma, como indica la ecuación \eqref{eq:xi_dil} (Figura~\ref{fig:xi_promedio}).
 
             \begin{figure}[H]
                 \centering
@@ -403,7 +403,7 @@
                 {\rm Var}[\hat\xi_{\rm PH}] : {\rm Var}[\hat\xi_{\rm DP}] : {\rm Var}[\hat\xi_{\rm LS}] = 2 : \qty(2 + \frac{1}{\alpha}) : \qty(2 + \frac{4}{\alpha}).
             \end{equation}
 
-            Es decir, respecto a Landy--Szalay, $0.33$ y $0.50$ con $\alpha = 1$, y $0.60$ y $0.70$ con $\alpha = 3$. Los valores medidos sin dilución quedan entre $0.02$ y $0.03$ por encima porque la varianza cósmica entra en $\DD$ y le suma lo mismo a los cuatro estimadores; con dilución esa parte se diluye y los cocientes bajan un poco hacia la estimación de Poisson. Al subir $\alpha$, el ruido de $\DR$ baja y los cocientes se acercan a $1$.
+            Es decir, respecto a Landy--Szalay, Peebles--Hauser y Davis--Peebles deberían tener $0.33$ y $0.50$ de su varianza con $\alpha = 1$, y $0.60$ y $0.70$ con $\alpha = 3$. Los valores medidos sin dilución quedan entre $0.02$ y $0.03$ por encima porque la varianza cósmica entra en $\DD$ y le suma lo mismo a los cuatro estimadores; con dilución esa parte se diluye y los cocientes bajan un poco hacia la estimación de Poisson. Al subir $\alpha$, el ruido de $\DR$ baja y los cocientes se acercan a $1$.
 
             Este resultado parece contradecir lo que normalmente se dice de Landy--Szalay, pero solo en apariencia. Su ventaja viene de corregir los efectos de borde y, en una caja periódica, no hay bordes que corregir; lo único que queda es el ruido extra de $\DR$, y por eso termina siendo, junto con Hamilton, el estimador con mayor varianza.
 
@@ -450,17 +450,17 @@
         A lo largo de este trabajo se utilizaron modelos de lenguaje (LLM) de Anthropic (Claude), principalmente a través de \emph{Claude Code}, para acelerar el proceso.
 
         % PENDIENTE: confirmar estas frases después de revisar el texto y las derivaciones.
-        La estrucutra, mas no el contenido, de las presentaciones, primera y segunda, fue generado con LLM de modo que ahorrase tiempo en su creación y así concentrarme en el contenido.
+        La estructura, mas no el contenido, de la primera y la segunda presentación se generó con un LLM para ahorrar tiempo en su creación y así concentrarme en el contenido.
 
-        El notebook de \texttt{covarianza.ipynb} fue ligeramente modificado para funcionar con \text{multiprocessing} en y así correr un cierto número de realizaciones en distintas configuraciones mediante un \emph{job} de \emph{slurm} en el \emph{perlmutter} cluster de NERSC. Tanto la modificación como el \emph{slurm} fue escrito con ayuda de LLM, además de las ligeras modificaciones a los parámetros de la corrida para recopilar datos mientras dormia.
+        El \emph{notebook} \texttt{covarianza.ipynb} se modificó ligeramente para funcionar con \texttt{multiprocessing} y así correr un cierto número de realizaciones en distintas configuraciones mediante un \emph{job} de Slurm en el clúster Perlmutter de NERSC. Tanto esa modificación como el \emph{script} de Slurm se escribieron con ayuda de un LLM, al igual que los ligeros cambios a los parámetros de la corrida para recopilar datos mientras dormía.
 
-        El código de \texttt{covarianza.ipynb} fue revisado por un LLM para detectar errores de sintaxis y de lógica. Por el tiempo, en esta ·icacócasión no me he dedicado a depurar a mano ni con el \emph{debbuger}. Todas las gráficas fueron generadas con un LLM (aquí aprovecho para recalcar mi desprecio a utilizar \texttt{matplotlib}).\
+        El código de \texttt{covarianza.ipynb} fue revisado por un LLM para detectar errores de sintaxis y de lógica. Por falta de tiempo, en esta ocasión no me dediqué a depurarlo a mano ni con el \emph{debugger}. Todas las gráficas se generaron con un LLM (aquí aprovecho para recalcar mi desprecio por \texttt{matplotlib}).
 
-        Durante la escritura de \texttt{covarianza.ipynb}, en numerosas ocasiones, se ha utilizado un LLM para ir "pingponeando" ideas sobre la escritura del mismo. Es de esta interacción que surgen las ideas de utilizar \texttt{KDTree} o el uso de una transformación \texttt{lognormal}, esta última debí haberla revisado mejor en su momento.
+        Durante la escritura de \texttt{covarianza.ipynb} se utilizó, en numerosas ocasiones, un LLM para ir ``pingponeando'' ideas. De esa interacción surgieron las ideas de utilizar \texttt{KDTree} y la transformación lognormal; esta última debí haberla revisado mejor en su momento.
 
-        Durante la escritura de este reporte, se ha usando un LLM para revisar ortografía, gramática y estilo. También para incluir las figuras en el lugar correcto y generar las referencias y colocarlas en su lugar.
+        Durante la escritura de este reporte se usó un LLM para revisar la ortografía, la gramática y el estilo, y también para colocar las figuras en el lugar correcto y para generar las referencias.
 
-        Es, indudablemente, mas importante conocer el hecho de que se ha utilizado un LLM para generar un \emph{template} de este reporte. Este template se ha corregido, reestructurado, reducido y reescrito en numerosos lugares a lo largo de todo el texto.
+        Lo más importante, sin duda, es que se utilizó un LLM para generar un \emph{template} de este reporte, que después se corrigió, reestructuró, redujo y reescribió en numerosos lugares a lo largo de todo el texto.
 
     %=====================================================================%
     \section{Conclusiones}\label{sec:conclusiones}
